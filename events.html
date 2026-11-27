@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EventHub - Events</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header>
+    <nav class="navbar">
+      <div class="logo">EventHub</div>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="events.html">Events</a></li>
+        <li><a href="registrations.html">Register</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="section">
+    <h2>All Events</h2>
+
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Search event by name..." onkeyup="filterEvents()">
+      <select id="categoryFilter" onchange="filterEvents()">
+        <option value="All">All Categories</option>
+        <option value="Technical Workshop">Technical Workshop</option>
+        <option value="Seminar">Seminar</option>
+        <option value="Coding Competition">Coding Competition</option>
+        <option value="Cultural Event">Cultural Event</option>
+        <option value="Career Development">Career Development</option>
+      </select>
+    </div>
+
+    <div id="eventsList" class="events-container"></div>
+    <p id="noEventsMsg" class="no-msg">No matching events found.</p>
+  </section>
+
+  <div id="detailsModal" class="modal">
+    <div class="modal-content">
+      <span class="close-btn" onclick="closeModal()">&times;</span>
+      <img id="modalImg" src="" alt="Event Image" class="modal-img">
+      <h3 id="modalTitle"></h3>
+      <p><b>Category:</b> <span id="modalCategory"></span></p>
+      <p><b>Date:</b> <span id="modalDate"></span></p>
+      <p><b>Venue:</b> <span id="modalVenue"></span></p>
+      <p><b>Fee:</b> <span id="modalFee"></span></p>
+      <p id="modalDesc"></p>
+      <button type="button" class="btn" id="modalRegBtn">Register Now</button>
+    </div>
+  </div>
+
+  <footer id="contact">
+    <h3>Contact Us</h3>
+    <p>Email: events@college.edu | Phone: 9876543210</p>
+    <p>Address: Main Block, Campus Auditorium Office</p>
+    <p>
+      Follow us:
+      <a href="#contact">Instagram</a> |
+      <a href="#contact">LinkedIn</a> |
+      <a href="#contact">Facebook</a>
+    </p>
+  </footer>
+
+  <script src="js/events.js"></script>
+</body>
+</html>
